@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You've been invited to get roasted | RoastifyAI</title>
+    <meta name="description" content="A friend dared you. Upload a photo and let AI roast it. Your first roast is free.">
+    <meta property="og:title" content="Your friend got roasted by AI. Your turn.">
+    <meta property="og:description" content="Upload a photo. AI tears it apart. Your first roast is free.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoastifyAI">
+    <meta property="og:image" content="https://roastifyai.app/r/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://roastifyai.app/r/og.png">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0a0a">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        main { width: 100%; max-width: 440px; }
+        .flame { font-size: 52px; }
+        h1 {
+            font-size: clamp(44px, 13vw, 60px);
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin: 8px 0 16px;
+        }
+        h1 span {
+            background: linear-gradient(90deg, #FF0080, #FF6600, #FFAA00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        p.lead { font-size: 18px; line-height: 1.45; color: #aaa; margin-bottom: 28px; }
+        .code-box {
+            border: 1px dashed #444;
+            border-radius: 16px;
+            background: #1a1a1a;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+        .code-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #888; }
+        .code-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+        .code { font-size: 30px; font-weight: 900; letter-spacing: 4px; overflow-wrap: anywhere; }
+        button.copy {
+            background: #2a2a2a; color: #fff; border: 0; border-radius: 10px;
+            padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        a.btn {
+            display: block; text-align: center; text-decoration: none; color: #fff;
+            font-size: 18px; font-weight: 800; border-radius: 16px; padding: 18px 20px; margin-bottom: 12px;
+        }
+        a.primary { background: linear-gradient(90deg, #FF0080, #FF6600, #FFAA00); }
+        a.secondary { background: #1a1a1a; border: 1px solid #333; }
+        ol { margin: 24px 0 0 20px; color: #aaa; font-size: 15px; line-height: 1.6; }
+        ol b { color: #fff; }
+        footer { margin-top: 32px; font-size: 13px; color: #666; }
+        footer a { color: #888; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="flame">🔥</div>
+        <h1>Your turn to<br><span>get roasted.</span></h1>
+        <p class="lead">A friend let AI tear their photo apart and passed the dare to you. Your first roast is free.</p>
+
+        <div class="code-box" id="code-box">
+            <div class="code-label">INVITE CODE</div>
+            <div class="code-row">
+                <div class="code" id="code"></div>
+                <button class="copy" id="copy" type="button">Copy</button>
+            </div>
+        </div>
+
+        <a class="btn primary" id="store" href="https://apps.apple.com/app/id6755193654">Get the app</a>
+        <a class="btn secondary" id="open" href="roastme://">I already have it</a>
+
+        <ol id="steps">
+            <li>Install <b>RoastifyAI</b>.</li>
+            <li id="step-code">On the first screen, tap <b>"A friend sent you?"</b> and enter the code above.</li>
+            <li>Upload a photo and brace yourself.</li>
+        </ol>
+
+        <footer>
+            <a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-service.html">Terms</a> · 17+
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            var APP_STORE = 'https://apps.apple.com/app/id6755193654';
+            var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.justin.roastifyai';
+
+            var params = new URLSearchParams(window.location.search);
+            var raw = params.get('c') || params.get('code') || '';
+            // Codes are letters and digits only; anything else is dropped.
+            var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+            var hasCode = code.length >= 6;
+
+            var isAndroid = /android/i.test(navigator.userAgent);
+            var store = document.getElementById('store');
+            var open = document.getElementById('open');
+
+            if (isAndroid) {
+                // The Play Store passes this "referrer" through the install, so
+                // the app applies the code by itself on first launch.
+                store.href = hasCode
+                    ? PLAY_STORE + '&referrer=' + encodeURIComponent('ref=' + code)
+                    : PLAY_STORE;
+                if (hasCode) {
+                    document.getElementById('step-code').textContent =
+                        'Open it. Your invite code is applied automatically.';
+                }
+            } else {
+                store.href = APP_STORE;
+            }
+
+            if (hasCode) {
+                document.getElementById('code').textContent = code;
+                open.href = 'roastme://refer?code=' + encodeURIComponent(code);
+
+                document.getElementById('copy').addEventListener('click', function () {
+                    var button = this;
+                    var done = function () {
+                        button.textContent = 'Copied';
+                        setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(code).then(done, function () {});
+                    }
+                });
+            } else {
+                document.getElementById('code-box').classList.add('hidden');
+                document.getElementById('step-code').classList.add('hidden');
+            }
+        })();
+    </script>
+</body>
+</html>
