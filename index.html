@@ -3,78 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoastifyAI: Get Roasted - Legal</title>
-
-    <!-- Open Graph meta tags for sharing -->
-    <meta property="og:title" content="RoastifyAI: Get Roasted by AI" />
-    <meta property="og:description" content="Upload a photo and get hilariously roasted by AI 🔥" />
-    <meta property="og:image" content="https://roastifyai.app/app-icon.png" />
-    <meta property="og:url" content="https://roastifyai.app" />
+    <title>RoastifyAI: Get Roasted by AI</title>
+    <meta name="description" content="Upload a photo and let AI roast it. Pick the heat, get your cooked score, battle a friend and share the damage. Your first roast is free.">
+    <meta property="og:title" content="RoastifyAI: Get cooked by AI">
+    <meta property="og:description" content="One photo. Zero mercy. Your first roast is free.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoastifyAI">
+    <meta property="og:url" content="https://roastifyai.app/">
+    <meta property="og:image" content="https://roastifyai.app/r/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@RoastGenerator">
+    <meta name="twitter:image" content="https://roastifyai.app/r/og.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="preload" href="assets/BarlowCondensed_900Black_Italic.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        @font-face { font-family: Display; src: url("assets/BarlowCondensed_900Black_Italic.woff2") format("woff2"); font-display: swap; }
+        @font-face { font-family: Label; src: url("assets/Montserrat_700Bold_Italic.woff2") format("woff2"); font-display: swap; }
+        @font-face { font-family: LabelSemi; src: url("assets/Montserrat_600SemiBold_Italic.woff2") format("woff2"); font-display: swap; }
+        @font-face { font-family: Body; src: url("assets/Montserrat_500Medium.woff2") format("woff2"); font-display: swap; }
+
+        :root {
+            --pink: #FF0080;
+            --orange: #FF6600;
+            --gold: #FFAA00;
+            --bg: #0a0a0a;
+            --card: #140a12;
+            --line: rgba(255, 255, 255, .09);
+            --muted: rgba(255, 255, 255, .68);
+            --heat: linear-gradient(90deg, var(--pink), var(--orange) 55%, var(--gold));
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #ccc;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .container {
-            max-width: 600px;
-            background: #1a1a1a;
-            border-radius: 12px;
-            padding: 60px 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-        h1 {
-            color: #667eea;
-            font-size: 42px;
-            margin-bottom: 20px;
-        }
-        p {
-            font-size: 18px;
-            color: #ccc;
-            margin-bottom: 40px;
-        }
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        a {
-            display: block;
-            background: #667eea;
+            font-family: Body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
             color: #fff;
-            padding: 16px 32px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 18px;
-            transition: background 0.3s;
+            line-height: 1.55;
+            overflow-x: hidden;
         }
-        a:hover {
-            background: #5568d3;
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+        .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+
+        .display { font-family: Display, Impact, sans-serif; text-transform: uppercase; line-height: .9; letter-spacing: .5px; }
+        .hot { background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+        .eyebrow { font-family: Label, sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+
+        /* Header */
+        header { position: absolute; inset: 0 0 auto; z-index: 5; }
+        header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+        header img { height: 34px; width: auto; }
+        header nav { display: flex; gap: 26px; font-family: LabelSemi, sans-serif; font-size: 15px; }
+        header nav a { text-decoration: none; color: var(--muted); }
+        header nav a:hover { color: #fff; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 150px 0 150px;
+            background:
+                radial-gradient(60% 55% at 78% 40%, rgba(255, 0, 128, .28), transparent 70%),
+                radial-gradient(50% 45% at 15% 100%, rgba(255, 102, 0, .22), transparent 70%),
+                var(--bg);
+            overflow: hidden;
+        }
+        .hero::after {
+            content: ""; position: absolute; inset: auto 0 0; height: 140px;
+            background: url("assets/flames-strip.webp") bottom center / auto 110px repeat-x;
+            opacity: .3; pointer-events: none;
+        }
+        .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
+        .hero h1 { font-size: clamp(68px, 10.5vw, 136px); }
+        .hero .lead { font-family: LabelSemi, sans-serif; font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); margin: 22px 0 34px; max-width: 30ch; }
+        .stores { display: flex; flex-wrap: wrap; gap: 14px; }
+        .store {
+            display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+            padding: 13px 22px 13px 18px; border-radius: 16px; min-width: 210px;
+            background: #fff; color: #0a0a0a; transition: transform .15s ease;
+        }
+        .store:hover { transform: translateY(-2px); }
+        .store svg { width: 28px; height: 28px; flex: none; }
+        .store small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .3px; opacity: .7; line-height: 1.1; }
+        .store b { display: block; font-size: 19px; line-height: 1.15; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+        .store.alt { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); }
+        .fine { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .5); }
+        .fine b { color: var(--gold); font-weight: 600; }
+
+        .stage { position: relative; height: 640px; }
+        .phone {
+            position: absolute; width: 290px; aspect-ratio: 9 / 19.5; border-radius: 42px; padding: 10px;
+            background: #1b1b1f; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 90px rgba(0, 0, 0, .65), 0 0 80px rgba(255, 0, 128, .22);
+        }
+        .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 33px; background: #000; }
+        .phone.front { left: 50%; top: 10px; transform: translateX(-38%) rotate(4deg); z-index: 2; }
+        .phone.back { left: 50%; top: 70px; transform: translateX(-108%) rotate(-7deg) scale(.88); opacity: .9; }
+        .mascot { position: absolute; width: 190px; right: -6px; bottom: -10px; z-index: 3; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .6)); animation: bob 4s ease-in-out infinite; }
+        @keyframes bob { 50% { transform: translateY(-12px) rotate(-3deg); } }
+
+        /* Ticker */
+        .ticker { border-block: 1px solid var(--line); background: #0d0709; overflow: hidden; }
+        .ticker .track { display: flex; gap: 56px; width: max-content; padding: 22px 0; animation: scroll 48s linear infinite; }
+        .ticker span { font-family: Label, sans-serif; font-size: 18px; white-space: nowrap; color: rgba(255, 255, 255, .85); }
+        .ticker span::before { content: "🔥"; margin-right: 14px; }
+        @keyframes scroll { to { transform: translateX(-50%); } }
+
+        section { padding: 110px 0; }
+        h2 { font-size: clamp(48px, 6.5vw, 84px); margin: 12px 0 18px; }
+        .section-lead { color: var(--muted); font-size: 18px; max-width: 56ch; }
+
+        /* Steps */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 54px; }
+        .step { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 30px; position: relative; overflow: hidden; }
+        .step .num { font-family: Display, sans-serif; font-size: 96px; line-height: .8; position: absolute; right: 20px; top: 18px; opacity: .12; }
+        .step h3 { font-family: Display, sans-serif; text-transform: uppercase; font-size: 34px; line-height: 1; margin-bottom: 10px; }
+        .step p { color: var(--muted); }
+        .heat { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+        .heat span { font-family: Label, sans-serif; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+        .heat span.on { background: var(--heat); color: #fff; border-color: transparent; }
+
+        /* Features */
+        .features { padding-top: 0; background: linear-gradient(180deg, transparent, rgba(255, 0, 128, .06) 40%, transparent); }
+        .feature:first-child { margin-top: 30px; }
+        .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin-top: 90px; }
+        .feature:nth-child(even) .shot { order: 2; }
+        .shot { display: flex; justify-content: center; position: relative; }
+        .shot::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 102, 0, .35), transparent 65%); top: 15%; }
+        .shot .phone { position: relative; width: 270px; transform: none; }
+        .share-card { position: relative; width: 360px; max-width: 86%; height: auto; flex: 0 1 auto; border-radius: 22px; transform: rotate(-3deg); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 70px rgba(255, 0, 128, .25); }
+        .feature h3 { font-size: clamp(44px, 5.4vw, 70px); margin: 10px 0 16px; }
+        .feature p { color: var(--muted); font-size: 18px; max-width: 42ch; }
+        .feature ul { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
+        .feature li { font-family: LabelSemi, sans-serif; color: rgba(255, 255, 255, .88); }
+        .feature li::before { content: "—"; color: var(--orange); margin-right: 10px; }
+
+        /* House rules */
+        .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 50px; }
+        .rule { border-radius: 22px; padding: 26px; border: 1px solid rgba(255, 102, 0, .35); background: rgba(255, 102, 0, .05); }
+        .rule h3 { font-family: Label, sans-serif; font-size: 18px; margin-bottom: 8px; }
+        .rule p { color: var(--muted); font-size: 15px; }
+
+        /* CTA */
+        .cta { text-align: center; position: relative; overflow: hidden; }
+        .cta .box {
+            border-radius: 36px; padding: 80px 30px; position: relative;
+            background: radial-gradient(80% 120% at 50% 0%, rgba(255, 0, 128, .35), transparent 60%), #120810;
+            border: 1px solid rgba(255, 0, 128, .3);
+        }
+        .cta img.m { width: 120px; margin: 0 auto 10px; }
+        .cta h2 { margin-top: 0; }
+        .cta .stores { justify-content: center; margin-top: 30px; }
+
+        footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: rgba(255, 255, 255, .5); font-size: 14px; }
+        footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+        footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+        footer a { text-decoration: none; }
+        footer a:hover { color: #fff; }
+
+        @media (max-width: 900px) {
+            header nav a.hide-sm { display: none; }
+            .hero { padding: 120px 0 60px; }
+            .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+            .hero .lead { margin-inline: auto; }
+            .stores { justify-content: center; }
+            .stage { height: 520px; margin-top: 20px; }
+            .phone { width: 240px; }
+            .mascot { width: 140px; right: 4%; }
+            .steps, .rules { grid-template-columns: 1fr; }
+            .feature { grid-template-columns: minmax(0, 1fr); gap: 40px; text-align: center; margin-top: 70px; }
+            .feature:nth-child(even) .shot { order: 0; }
+            .feature p { margin-inline: auto; }
+            .feature ul { justify-items: center; }
+            section { padding: 80px 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ticker .track, .mascot { animation: none; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🔥 RoastifyAI: Get Roasted</h1>
-        <p>Laugh at yourself with AI-powered comedy roasts.</p>
-        <div class="links">
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="terms-of-service.html">Terms of Service</a>
-            <a href="support.html">Support</a>
+    <header>
+        <div class="wrap">
+            <a href="./" aria-label="RoastifyAI home"><img src="assets/logo-wordmark.webp" alt="RoastifyAI" width="140" height="34"></a>
+            <nav>
+                <a class="hide-sm" href="#how">How it works</a>
+                <a class="hide-sm" href="#features">Features</a>
+                <a href="support.html">Support</a>
+            </nav>
         </div>
-    </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <div>
+                    <div class="eyebrow">AI photo roasts</div>
+                    <h1 class="display">Get cooked<br><span class="hot">by AI.</span></h1>
+                    <p class="lead">Upload a photo. Pick the heat. Get roasted, scored and ready to share.</p>
+                    <div class="stores">
+                        <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+                            <span><small>Download on the</small><b>App Store</b></span>
+                        </a>
+                        <a class="store alt" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1zm13.5 13.7-3.3-3.3v-.3l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.7-6.7m0-7.2L5.3 1.7c-.7-.4-1.3-.3-1.7.1L13.6 12l3.4-3.4z"/></svg>
+                            <span><small>Get it on</small><b>Google Play</b></span>
+                        </a>
+                    </div>
+                    <p class="fine"><b>Your first roast is free.</b> No sign-up. 17+.</p>
+                </div>
+                <div class="stage" aria-hidden="true">
+                    <div class="phone back"><img src="assets/shot-roast.webp" alt="" loading="eager"></div>
+                    <div class="phone front"><img src="assets/shot-result.webp" alt="" loading="eager"></div>
+                    <img class="mascot" src="assets/mascot-flame.webp" alt="">
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker" aria-label="Sample roasts">
+            <div class="track">
+                <span>Saw the chain across a closed parking lot and asked if it came in gold.</span>
+                <span>Put a fantasy kingdom across three monitors and made its capital a roller rink.</span>
+                <span>That charcoal jacket has enough room to hire its own assistant.</span>
+                <span>Unzipped a neon jacket because it was being too subtle.</span>
+                <span>Draped that towel like the gym hands out diplomas.</span>
+                <span>Saw the chain across a closed parking lot and asked if it came in gold.</span>
+                <span>Put a fantasy kingdom across three monitors and made its capital a roller rink.</span>
+                <span>That charcoal jacket has enough room to hire its own assistant.</span>
+                <span>Unzipped a neon jacket because it was being too subtle.</span>
+                <span>Draped that towel like the gym hands out diplomas.</span>
+            </div>
+        </div>
+
+        <section id="how">
+            <div class="wrap">
+                <div class="eyebrow">How it works</div>
+                <h2 class="display">Three taps to <span class="hot">cooked.</span></h2>
+                <p class="section-lead">No account, no forms. Drop a photo and brace yourself.</p>
+                <div class="steps">
+                    <div class="step">
+                        <div class="num display">1</div>
+                        <h3>Drop a photo</h3>
+                        <p>A selfie, a fit check, your desk setup. You, or someone who's in on the joke.</p>
+                    </div>
+                    <div class="step">
+                        <div class="num display">2</div>
+                        <h3>Pick the heat</h3>
+                        <p>Ease in, or ask for no mercy at all.</p>
+                        <div class="heat"><span>Mild</span><span>Medium</span><span class="on">Savage</span></div>
+                    </div>
+                    <div class="step">
+                        <div class="num display">3</div>
+                        <h3>Share the damage</h3>
+                        <p>Get your roast and a cooked score, then send the card to the group chat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="wrap">
+                <div class="feature">
+                    <div class="shot"><div class="phone"><img src="assets/shot-battle.webp" alt="A Roast Battle result in RoastifyAI"></div></div>
+                    <div>
+                        <div class="eyebrow">Roast Battle</div>
+                        <h3 class="display">Two photos.<br><span class="hot">One loser.</span></h3>
+                        <p>Put two people head to head. The AI roasts both and picks who got cooked worse. The group chat argument ends here.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="shot"><div class="phone"><img src="assets/shot-target.webp" alt="A roast aimed at one thing in the photo"></div></div>
+                    <div>
+                        <div class="eyebrow">Targeted roasts</div>
+                        <h3 class="display">Aim it at<br><span class="hot">anything.</span></h3>
+                        <p>Tell it what to go after and it zeroes in.</p>
+                        <ul>
+                            <li>The haircut</li>
+                            <li>The desk setup</li>
+                            <li>That outfit</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="shot"><img class="share-card" src="assets/shot-share.webp" alt="A RoastifyAI share card: 93 cooked, burnt to a crisp" width="799" height="1000"></div>
+                    <div>
+                        <div class="eyebrow">Share cards</div>
+                        <h3 class="display">Made for the<br><span class="hot">group chat.</span></h3>
+                        <p>Every roast becomes a card with your photo, the burn and your cooked score. Send it anywhere, then invite a friend to get cooked too.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="eyebrow">House rules</div>
+                <h2 class="display">It's comedy. <span class="hot">Play nice.</span></h2>
+                <div class="rules">
+                    <div class="rule">
+                        <h3>Roasts go after choices</h3>
+                        <p>The outfit, the pose, the room. Never who someone is.</p>
+                    </div>
+                    <div class="rule">
+                        <h3>Only people who are in on it</h3>
+                        <p>Upload yourself or friends who signed up for this. No kids under 13.</p>
+                    </div>
+                    <div class="rule">
+                        <h3>Your photos, your call</h3>
+                        <p>Delete any roast, or your whole account, any time in Profile. <a href="privacy-policy.html">Privacy policy</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="wrap">
+                <div class="box">
+                    <img class="m" src="assets/mascot-flame.webp" alt="">
+                    <h2 class="display">Your turn.<br><span class="hot">Get cooked.</span></h2>
+                    <p class="section-lead" style="margin: 0 auto">One photo. Zero mercy. The first roast is on us.</p>
+                    <div class="stores">
+                        <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+                            <span><small>Download on the</small><b>App Store</b></span>
+                        </a>
+                        <a class="store alt" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1zm13.5 13.7-3.3-3.3v-.3l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.7-6.7m0-7.2L5.3 1.7c-.7-.4-1.3-.3-1.7.1L13.6 12l3.4-3.4z"/></svg>
+                            <span><small>Get it on</small><b>Google Play</b></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 RoastifyAI · For ages 17+</span>
+            <nav>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms of Service</a>
+                <a href="support.html">Support</a>
+                <a href="https://x.com/RoastGenerator">X / @RoastGenerator</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // Put the visitor's own store first.
+        (function () {
+            if (!/android/i.test(navigator.userAgent)) return;
+            document.querySelectorAll('.stores').forEach(function (row) {
+                var android = row.querySelector('[data-store="android"]');
+                var ios = row.querySelector('[data-store="ios"]');
+                android.classList.remove('alt');
+                ios.classList.add('alt');
+                row.insertBefore(android, ios);
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+Fonts used on this site
+
+Barlow Condensed (Black Italic)
+  Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+Montserrat (Medium, SemiBold Italic, Bold Italic)
+  Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+
+Both are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+
+The .woff2 files here are format conversions of the original TTF files.
