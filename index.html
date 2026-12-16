@@ -79,20 +79,12 @@
         .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
         .hero h1 { font-size: clamp(68px, 10.5vw, 136px); }
         .hero .lead { font-family: LabelSemi, sans-serif; font-size: clamp(18px, 2.1vw, 22px); color: var(--muted); margin: 22px 0 34px; max-width: 30ch; }
-        .stores { display: flex; flex-wrap: wrap; gap: 14px; }
-        .store {
-            display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
-            padding: 13px 22px 13px 18px; border-radius: 16px; min-width: 210px;
-            background: #fff; color: #0a0a0a; transition: transform .15s ease;
-        }
-        .store:hover { transform: translateY(-2px); }
-        .store svg { width: 28px; height: 28px; flex: none; }
-        .store small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .3px; opacity: .7; line-height: 1.1; }
-        .store b { display: block; font-size: 19px; line-height: 1.15; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
-        .store.alt { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); }
-        /* A store the app isn't on yet: greyed out, not a link. */
-        .store.soon { opacity: .38; cursor: default; filter: grayscale(1); }
-        .store.soon:hover { transform: none; }
+        .stores { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+        /* Official store badges only: Google and Apple don't allow homemade versions or edits. */
+        .badge { display: inline-block; line-height: 0; transition: transform .15s ease; }
+        .badge:hover { transform: translateY(-2px); }
+        .badge img { height: 82px; width: auto; margin: -8px -12px; } /* Google's image has clear space built in */
+        .soon-ios { font-family: LabelSemi, sans-serif; font-size: 15px; color: rgba(255, 255, 255, .5); }
         .fine { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .5); }
         .fine b { color: var(--gold); font-weight: 600; }
 
@@ -207,17 +199,14 @@
                     <h1 class="display">Get cooked<br><span class="hot">by AI.</span></h1>
                     <p class="lead">Upload a photo. Pick the heat. Get roasted, scored and ready to share.</p>
                     <div class="stores">
-                        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1zm13.5 13.7-3.3-3.3v-.3l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.7-6.7m0-7.2L5.3 1.7c-.7-.4-1.3-.3-1.7.1L13.6 12l3.4-3.4z"/></svg>
-                            <span><small>Get it on</small><b>Google Play</b></span>
+                        <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
                         </a>
-                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, make this
-                             <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
-                             with "Download on the" again, and put it back before Google Play. -->
-                        <span class="store alt soon" data-store="ios" aria-disabled="true">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-                            <span><small>Coming soon to the</small><b>App Store</b></span>
-                        </span>
+                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, replace this line with
+                             Apple's official "Download on the App Store" badge (from Apple's Marketing Tools),
+                             as <a class="badge" data-store="ios" href="https://apps.apple.com/app/id6755193654">,
+                             placed before the Google Play badge. -->
+                        <span class="soon-ios" data-store="ios">iPhone app coming soon</span>
                     </div>
                     <p class="fine"><b>Your first roast is free.</b> No sign-up. 17+.</p>
                 </div>
@@ -339,17 +328,14 @@
                     <h2 class="display">Your turn.<br><span class="hot">Get cooked.</span></h2>
                     <p class="section-lead" style="margin: 0 auto">One photo. Zero mercy. The first roast is on us.</p>
                     <div class="stores">
-                        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1zm13.5 13.7-3.3-3.3v-.3l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.7-6.7m0-7.2L5.3 1.7c-.7-.4-1.3-.3-1.7.1L13.6 12l3.4-3.4z"/></svg>
-                            <span><small>Get it on</small><b>Google Play</b></span>
+                        <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
                         </a>
-                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, make this
-                             <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
-                             with "Download on the" again, and put it back before Google Play. -->
-                        <span class="store alt soon" data-store="ios" aria-disabled="true">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-                            <span><small>Coming soon to the</small><b>App Store</b></span>
-                        </span>
+                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, replace this line with
+                             Apple's official "Download on the App Store" badge (from Apple's Marketing Tools),
+                             as <a class="badge" data-store="ios" href="https://apps.apple.com/app/id6755193654">,
+                             placed before the Google Play badge. -->
+                        <span class="soon-ios" data-store="ios">iPhone app coming soon</span>
                     </div>
                 </div>
             </div>
@@ -373,10 +359,9 @@
         (function () {
             if (!/android/i.test(navigator.userAgent)) return;
             document.querySelectorAll('.stores').forEach(function (row) {
-                var android = row.querySelector('[data-store="android"]');
-                var ios = row.querySelector('[data-store="ios"]');
-                android.classList.remove('alt');
-                ios.classList.add('alt');
+                var android = row.querySelector('a[data-store="android"]');
+                var ios = row.querySelector('a[data-store="ios"]');
+                if (!android || !ios) return; // only when both badges are links
                 row.insertBefore(android, ios);
             });
         })();
