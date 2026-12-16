@@ -90,6 +90,9 @@
         .store small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .3px; opacity: .7; line-height: 1.1; }
         .store b { display: block; font-size: 19px; line-height: 1.15; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
         .store.alt { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); }
+        /* A store the app isn't on yet: greyed out, not a link. */
+        .store.soon { opacity: .38; cursor: default; filter: grayscale(1); }
+        .store.soon:hover { transform: none; }
         .fine { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .5); }
         .fine b { color: var(--gold); font-weight: 600; }
 
@@ -106,7 +109,7 @@
 
         /* Ticker */
         .ticker { border-block: 1px solid var(--line); background: #0d0709; overflow: hidden; }
-        .ticker .track { display: flex; gap: 56px; width: max-content; padding: 22px 0; animation: scroll 48s linear infinite; }
+        .ticker .track { display: flex; gap: 56px; width: max-content; padding: 22px 0; animation: scroll 78s linear infinite; }
         .ticker span { font-family: Label, sans-serif; font-size: 18px; white-space: nowrap; color: rgba(255, 255, 255, .85); }
         .ticker span::before { content: "🔥"; margin-right: 14px; }
         @keyframes scroll { to { transform: translateX(-50%); } }
@@ -204,14 +207,17 @@
                     <h1 class="display">Get cooked<br><span class="hot">by AI.</span></h1>
                     <p class="lead">Upload a photo. Pick the heat. Get roasted, scored and ready to share.</p>
                     <div class="stores">
-                        <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-                            <span><small>Download on the</small><b>App Store</b></span>
-                        </a>
-                        <a class="store alt" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1zm13.5 13.7-3.3-3.3v-.3l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.7-6.7m0-7.2L5.3 1.7c-.7-.4-1.3-.3-1.7.1L13.6 12l3.4-3.4z"/></svg>
                             <span><small>Get it on</small><b>Google Play</b></span>
                         </a>
+                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, make this
+                             <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
+                             with "Download on the" again, and put it back before Google Play. -->
+                        <span class="store alt soon" data-store="ios" aria-disabled="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+                            <span><small>Coming soon to the</small><b>App Store</b></span>
+                        </span>
                     </div>
                     <p class="fine"><b>Your first roast is free.</b> No sign-up. 17+.</p>
                 </div>
@@ -225,16 +231,23 @@
 
         <div class="ticker" aria-label="Sample roasts">
             <div class="track">
-                <span>Saw the chain across a closed parking lot and asked if it came in gold.</span>
-                <span>Put a fantasy kingdom across three monitors and made its capital a roller rink.</span>
-                <span>That charcoal jacket has enough room to hire its own assistant.</span>
-                <span>Unzipped a neon jacket because it was being too subtle.</span>
-                <span>Draped that towel like the gym hands out diplomas.</span>
-                <span>Saw the chain across a closed parking lot and asked if it came in gold.</span>
-                <span>Put a fantasy kingdom across three monitors and made its capital a roller rink.</span>
-                <span>That charcoal jacket has enough room to hire its own assistant.</span>
-                <span>Unzipped a neon jacket because it was being too subtle.</span>
-                <span>Draped that towel like the gym hands out diplomas.</span>
+                <!-- Real roasts from the app, word for word. The list runs twice so the loop is seamless. -->
+                <span>Three monitors and the most demanding thing you run is wallpaper.</span>
+                <span>Leave the tags on. You know how long your gym phases last.</span>
+                <span>One beanbag is a pretty honest guest count.</span>
+                <span>You bought the spoiler for the car you thought you'd have by now.</span>
+                <span>Of course you bought the ring light before you bought a desk.</span>
+                <span>The sharpest thing about you is the corners of your sunglasses.</span>
+                <span>Three air fresheners is a lot of confidence in not finding the smell.</span>
+                <span>Pointing at your own chains is what you do when nobody asks about them.</span>
+                <span>Three monitors and the most demanding thing you run is wallpaper.</span>
+                <span>Leave the tags on. You know how long your gym phases last.</span>
+                <span>One beanbag is a pretty honest guest count.</span>
+                <span>You bought the spoiler for the car you thought you'd have by now.</span>
+                <span>Of course you bought the ring light before you bought a desk.</span>
+                <span>The sharpest thing about you is the corners of your sunglasses.</span>
+                <span>Three air fresheners is a lot of confidence in not finding the smell.</span>
+                <span>Pointing at your own chains is what you do when nobody asks about them.</span>
             </div>
         </div>
 
@@ -326,14 +339,17 @@
                     <h2 class="display">Your turn.<br><span class="hot">Get cooked.</span></h2>
                     <p class="section-lead" style="margin: 0 auto">One photo. Zero mercy. The first roast is on us.</p>
                     <div class="stores">
-                        <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-                            <span><small>Download on the</small><b>App Store</b></span>
-                        </a>
-                        <a class="store alt" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l.1.1L13.8 12.2v-.3L3.7 1.7l-.1.1zm13.5 13.7-3.3-3.3v-.3l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2-.1.1zm-.1.1L13.6 12 3.6 22.2c.4.4 1 .4 1.7.1l11.7-6.7m0-7.2L5.3 1.7c-.7-.4-1.3-.3-1.7.1L13.6 12l3.4-3.4z"/></svg>
                             <span><small>Get it on</small><b>Google Play</b></span>
                         </a>
+                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, make this
+                             <a class="store" data-store="ios" href="https://apps.apple.com/app/id6755193654">
+                             with "Download on the" again, and put it back before Google Play. -->
+                        <span class="store alt soon" data-store="ios" aria-disabled="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+                            <span><small>Coming soon to the</small><b>App Store</b></span>
+                        </span>
                     </div>
                 </div>
             </div>
