@@ -83,8 +83,11 @@
         /* Official store badges only: Google and Apple don't allow homemade versions or edits. */
         .badge { display: inline-block; line-height: 0; transition: transform .15s ease; }
         .badge:hover { transform: translateY(-2px); }
-        .badge img { height: 82px; width: auto; margin: -8px -12px; } /* Google's image has clear space built in */
-        .soon-ios { font-family: LabelSemi, sans-serif; font-size: 15px; color: rgba(255, 255, 255, .5); }
+        .badge img { width: auto; }
+        .badge img.play { height: 82px; margin: -8px -12px; } /* Google's image has clear space built in */
+        /* Apple's has none. Apple's rules: its badge first, at least 40px tall, clear space of a quarter
+           of its height (14px, met by the row gap plus Google's built-in space). 55px matches Google's visible badge. */
+        .badge img.appstore { height: 55px; }
         .fine { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .5); }
         .fine b { color: var(--gold); font-weight: 600; }
 
@@ -157,6 +160,7 @@
         footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
         footer a { text-decoration: none; }
         footer a:hover { color: #fff; }
+        footer .legal { flex-basis: 100%; margin: 0; font-size: 12px; color: rgba(255, 255, 255, .35); }
 
         @media (max-width: 900px) {
             header nav a.hide-sm { display: none; }
@@ -199,14 +203,12 @@
                     <h1 class="display">Get cooked<br><span class="hot">by AI.</span></h1>
                     <p class="lead">Upload a photo. Pick the heat. Get roasted, scored and ready to share.</p>
                     <div class="stores">
-                        <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
-                            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
+                        <a class="badge" data-store="ios" href="https://apps.apple.com/app/id6755193654">
+                            <img class="appstore" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40">
                         </a>
-                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, replace this line with
-                             Apple's official "Download on the App Store" badge (from Apple's Marketing Tools),
-                             as <a class="badge" data-store="ios" href="https://apps.apple.com/app/id6755193654">,
-                             placed before the Google Play badge. -->
-                        <span class="soon-ios" data-store="ios">iPhone app coming soon</span>
+                        <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                            <img class="play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
+                        </a>
                     </div>
                     <p class="fine"><b>Your first roast is free.</b> No sign-up. 17+.</p>
                 </div>
@@ -328,14 +330,12 @@
                     <h2 class="display">Your turn.<br><span class="hot">Get cooked.</span></h2>
                     <p class="section-lead" style="margin: 0 auto">One photo. Zero mercy. The first roast is on us.</p>
                     <div class="stores">
-                        <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
-                            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
+                        <a class="badge" data-store="ios" href="https://apps.apple.com/app/id6755193654">
+                            <img class="appstore" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40">
                         </a>
-                        <!-- iOS is waiting on Apple's review. Once 1.2.0 is approved, replace this line with
-                             Apple's official "Download on the App Store" badge (from Apple's Marketing Tools),
-                             as <a class="badge" data-store="ios" href="https://apps.apple.com/app/id6755193654">,
-                             placed before the Google Play badge. -->
-                        <span class="soon-ios" data-store="ios">iPhone app coming soon</span>
+                        <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.justin.roastifyai">
+                            <img class="play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
+                        </a>
                     </div>
                 </div>
             </div>
@@ -351,20 +351,8 @@
                 <a href="support.html">Support</a>
                 <a href="https://x.com/RoastGenerator">X / @RoastGenerator</a>
             </nav>
+            <p class="legal">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</p>
         </div>
     </footer>
-
-    <script>
-        // Put the visitor's own store first.
-        (function () {
-            if (!/android/i.test(navigator.userAgent)) return;
-            document.querySelectorAll('.stores').forEach(function (row) {
-                var android = row.querySelector('a[data-store="android"]');
-                var ios = row.querySelector('a[data-store="ios"]');
-                if (!android || !ios) return; // only when both badges are links
-                row.insertBefore(android, ios);
-            });
-        })();
-    </script>
 </body>
 </html>

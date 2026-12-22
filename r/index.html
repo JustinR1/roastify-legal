@@ -65,7 +65,6 @@
         }
         a.primary { background: linear-gradient(90deg, #FF0080, #FF6600, #FFAA00); }
         a.secondary { background: #1a1a1a; border: 1px solid #333; }
-        a.soon { background: #1a1a1a; border: 1px solid #333; color: #666; cursor: default; pointer-events: none; }
         ol { margin: 24px 0 0 20px; color: #aaa; font-size: 15px; line-height: 1.6; }
         ol b { color: #fff; }
         footer { margin-top: 32px; font-size: 13px; color: #666; }
@@ -127,12 +126,7 @@
                         'Open it. Your invite code is applied automatically.';
                 }
             } else {
-                // iOS is waiting on Apple's review. Once 1.2.0 is approved, put back:
-                //     store.href = APP_STORE;
-                store.removeAttribute('href');
-                store.setAttribute('aria-disabled', 'true');
-                store.className = 'btn soon';
-                store.textContent = 'iPhone app coming soon';
+                store.href = APP_STORE;
             }
 
             if (hasCode) {
